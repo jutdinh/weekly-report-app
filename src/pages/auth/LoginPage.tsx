@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { LogIn, UserPlus } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
-import { tokenStorage } from "../utils/tokenStorage";
+import { AlertCircle, LogIn, UserPlus } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
+import { tokenStorage } from "@/utils/tokenStorage";
 import {
   loginSchema,
   registerSchema,
   type LoginFormValues,
   type RegisterFormValues,
-} from "../schemas/authSchema";
+} from "@/schemas/authSchema";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -19,6 +20,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Field,
   FieldError,
@@ -31,14 +33,25 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 export function LoginPage() {
   const { login, register, isAuthenticated } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const redirectTo =
+    (location.state as { from?: { pathname?: string } } | null)?.from
+      ?.pathname || "/";
 
   const [mode, setMode] = useState<"login" | "register">("login");
   const [sessionAlert, setSessionAlert] = useState<string | null>(null);
   const [serverError, setServerError] = useState("");
 
+  const savedUsername = tokenStorage.getRememberedUsername();
+
   const loginForm = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
-    defaultValues: { username: "", password: "" },
+    defaultValues: {
+      username: savedUsername,
+      password: "",
+      rememberMe: Boolean(savedUsername),
+    },
   });
 
   const registerForm = useForm<RegisterFormValues>({
@@ -46,6 +59,7 @@ export function LoginPage() {
     defaultValues: {
       username: "",
       password: "",
+      confirmPassword: "",
       name: "",
       email: "",
       defaultGroup: "",
@@ -60,9 +74,9 @@ export function LoginPage() {
 
   useEffect(() => {
     if (isAuthenticated) {
-      navigate("/", { replace: true });
+      navigate(redirectTo, { replace: true });
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, redirectTo]);
 
   function handleTabChange(value: string) {
     if (value === "login" || value === "register") {
@@ -75,8 +89,15 @@ export function LoginPage() {
     setServerError("");
     setSessionAlert(null);
     try {
-      await login(values);
-      navigate("/", { replace: true });
+      tokenStorage.setRememberedUsername(
+        values.rememberMe ? values.username : null,
+      );
+      await login({
+        username: values.username,
+        password: values.password,
+        rememberMe: values.rememberMe,
+      });
+      navigate(redirectTo, { replace: true });
     } catch (err: unknown) {
       const msg =
         (err as { response?: { data?: { message?: string } } })?.response?.data
@@ -92,10 +113,10 @@ export function LoginPage() {
       await register({
         username: values.username,
         password: values.password,
-        name: values.name || values.username,
-        email: values.email || undefined,
-        defaultGroup: values.defaultGroup || undefined,
-        defaultRecipient: values.defaultRecipient || undefined,
+        name: values.name,
+        email: values.email,
+        defaultGroup: values.defaultGroup,
+        defaultRecipient: values.defaultRecipient,
       });
       navigate("/", { replace: true });
     } catch (err: unknown) {
@@ -109,33 +130,30 @@ export function LoginPage() {
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
       <Card className="w-full max-w-md border-slate-200 shadow-sm">
-        <CardHeader className="space-y-1 pb-3">
+        <CardHeader>
           <CardTitle className="text-xl font-bold text-slate-900">
             Weekly Report
           </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
-            Đăng nhập bằng username • Phiên có hiệu lực 1 ngày
-          </CardDescription>
         </CardHeader>
 
         <CardContent className="space-y-4">
           {sessionAlert && (
-            <div
-              role="alert"
-              className="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-xs text-amber-800"
-            >
-              {sessionAlert}
-            </div>
+            <Alert className="border-amber-200 bg-amber-50 text-amber-800">
+              <AlertCircle className="size-4" />
+              <AlertDescription className="text-xs text-amber-800">
+                {sessionAlert}
+              </AlertDescription>
+            </Alert>
           )}
 
           <Tabs value={mode} onValueChange={handleTabChange} className="w-full">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="login" className="gap-1.5">
-                <LogIn />
+                <LogIn className="w-4 h-4" />
                 <span>Đăng nhập</span>
               </TabsTrigger>
               <TabsTrigger value="register" className="gap-1.5">
-                <UserPlus />
+                <UserPlus className="w-4 h-4" />
                 <span>Đăng ký</span>
               </TabsTrigger>
             </TabsList>
@@ -174,9 +192,17 @@ export function LoginPage() {
                     control={loginForm.control}
                     render={({ field, fieldState }) => (
                       <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="login-password">
-                          Mật khẩu
-                        </FieldLabel>
+                        <div className="flex items-center justify-between">
+                          <FieldLabel htmlFor="login-password">
+                            Mật khẩu
+                          </FieldLabel>
+                          <Link
+                            to="/forgot-password"
+                            className="text-xs text-primary hover:underline"
+                          >
+                            Quên mật khẩu?
+                          </Link>
+                        </div>
                         <Input
                           {...field}
                           id="login-password"
@@ -191,10 +217,38 @@ export function LoginPage() {
                     )}
                   />
 
+                  <Controller
+                    name="rememberMe"
+                    control={loginForm.control}
+                    render={({ field }) => (
+                      <Field
+                        orientation="horizontal"
+                        className="items-center gap-2"
+                      >
+                        <Checkbox
+                          id="login-remember-me"
+                          checked={field.value}
+                          onCheckedChange={(checked) =>
+                            field.onChange(Boolean(checked))
+                          }
+                        />
+                        <FieldLabel
+                          htmlFor="login-remember-me"
+                          className="text-xs font-normal text-muted-foreground cursor-pointer"
+                        >
+                          Ghi nhớ đăng nhập
+                        </FieldLabel>
+                      </Field>
+                    )}
+                  />
+
                   {serverError && (
-                    <p role="alert" className="text-xs text-rose-600">
-                      {serverError}
-                    </p>
+                    <Alert variant="destructive">
+                      <AlertCircle className="size-4" />
+                      <AlertDescription className="text-xs">
+                        {serverError}
+                      </AlertDescription>
+                    </Alert>
                   )}
 
                   <Button
@@ -261,58 +315,12 @@ export function LoginPage() {
                     )}
                   />
 
-                  <div className="grid grid-cols-2 gap-2">
-                    <Controller
-                      name="defaultGroup"
-                      control={registerForm.control}
-                      render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor="register-default-group">
-                            Nhóm mặc định
-                          </FieldLabel>
-                          <Input
-                            {...field}
-                            id="register-default-group"
-                            type="text"
-                            aria-invalid={fieldState.invalid}
-                          />
-                          {fieldState.invalid && (
-                            <FieldError errors={[fieldState.error]} />
-                          )}
-                        </Field>
-                      )}
-                    />
-
-                    <Controller
-                      name="defaultRecipient"
-                      control={registerForm.control}
-                      render={({ field, fieldState }) => (
-                        <Field data-invalid={fieldState.invalid}>
-                          <FieldLabel htmlFor="register-default-recipient">
-                            Người nhận mặc định
-                          </FieldLabel>
-                          <Input
-                            {...field}
-                            id="register-default-recipient"
-                            type="text"
-                            aria-invalid={fieldState.invalid}
-                          />
-                          {fieldState.invalid && (
-                            <FieldError errors={[fieldState.error]} />
-                          )}
-                        </Field>
-                      )}
-                    />
-                  </div>
-
                   <Controller
                     name="email"
                     control={registerForm.control}
                     render={({ field, fieldState }) => (
                       <Field data-invalid={fieldState.invalid}>
-                        <FieldLabel htmlFor="register-email">
-                          Email (tùy chọn)
-                        </FieldLabel>
+                        <FieldLabel htmlFor="register-email">Email</FieldLabel>
                         <Input
                           {...field}
                           id="register-email"
@@ -347,11 +355,35 @@ export function LoginPage() {
                       </Field>
                     )}
                   />
+                  <Controller
+                    name="confirmPassword"
+                    control={registerForm.control}
+                    render={({ field, fieldState }) => (
+                      <Field data-invalid={fieldState.invalid}>
+                        <FieldLabel htmlFor="register-confirm-password">
+                          Nhập lại mật khẩu
+                        </FieldLabel>
+                        <Input
+                          {...field}
+                          id="register-confirm-password"
+                          type="password"
+                          autoComplete="new-password"
+                          aria-invalid={fieldState.invalid}
+                        />
+                        {fieldState.invalid && (
+                          <FieldError errors={[fieldState.error]} />
+                        )}
+                      </Field>
+                    )}
+                  />
 
                   {serverError && (
-                    <p role="alert" className="text-xs text-rose-600">
-                      {serverError}
-                    </p>
+                    <Alert variant="destructive">
+                      <AlertCircle className="size-4" />
+                      <AlertDescription className="text-xs">
+                        {serverError}
+                      </AlertDescription>
+                    </Alert>
                   )}
 
                   <Button

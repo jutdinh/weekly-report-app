@@ -147,7 +147,7 @@ export function AppSidebar() {
                       tooltip={item.title}
                       render={<Link to={item.url} />}
                     >
-                      <item.icon />
+                      <item.icon className="size-5! shrink-0" />
                       <span>{item.title}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>

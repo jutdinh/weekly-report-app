@@ -17,6 +17,10 @@ export interface AuthResponse {
   user: AuthUser;
 }
 
+export interface MessageResponse {
+  message: string;
+}
+
 export interface RegisterPayload {
   username: string;
   password: string;
@@ -29,18 +33,23 @@ export interface RegisterPayload {
 export interface LoginPayload {
   username: string;
   password: string;
+  rememberMe?: boolean;
 }
 
 export const authApi = {
   register: async (payload: RegisterPayload): Promise<AuthResponse> => {
     const { data } = await http.post<AuthResponse>("/auth/register", payload);
-    tokenStorage.setTokens(data.accessToken, data.refreshToken);
+    tokenStorage.setTokens(data.accessToken, data.refreshToken, true);
     return data;
   },
 
   login: async (payload: LoginPayload): Promise<AuthResponse> => {
     const { data } = await http.post<AuthResponse>("/auth/login", payload);
-    tokenStorage.setTokens(data.accessToken, data.refreshToken);
+    tokenStorage.setTokens(
+      data.accessToken,
+      data.refreshToken,
+      Boolean(payload.rememberMe),
+    );
     return data;
   },
 
@@ -58,5 +67,23 @@ export const authApi = {
     } finally {
       tokenStorage.clear();
     }
+  },
+
+  forgotPassword: async (identifier: string): Promise<MessageResponse> => {
+    const { data } = await http.post<MessageResponse>("/auth/forgot-password", {
+      identifier,
+    });
+    return data;
+  },
+
+  resetPassword: async (
+    token: string,
+    newPassword: string,
+  ): Promise<MessageResponse> => {
+    const { data } = await http.post<MessageResponse>("/auth/reset-password", {
+      token,
+      newPassword,
+    });
+    return data;
   },
 };

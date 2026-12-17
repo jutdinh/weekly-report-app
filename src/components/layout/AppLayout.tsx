@@ -72,9 +72,7 @@ export function AppLayout() {
           </header>
 
           <main className="flex-1 p-4 md:p-6">
-            <div className="mx-auto w-full max-w-6xl space-y-6">
-              <Outlet />
-            </div>
+            <Outlet />
           </main>
         </SidebarInset>
       </SidebarProvider>

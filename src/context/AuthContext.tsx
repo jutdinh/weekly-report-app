@@ -11,6 +11,7 @@ import {
   authApi,
   type AuthUser,
   type LoginPayload,
+  type MessageResponse,
   type RegisterPayload,
 } from "../api/authApi";
 import { tokenStorage } from "../utils/tokenStorage";
@@ -22,6 +23,11 @@ interface AuthContextValue {
   login: (payload: LoginPayload) => Promise<void>;
   register: (payload: RegisterPayload) => Promise<void>;
   logout: () => Promise<void>;
+  forgotPassword: (identifier: string) => Promise<MessageResponse>;
+  resetPassword: (
+    token: string,
+    newPassword: string,
+  ) => Promise<MessageResponse>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
