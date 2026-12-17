@@ -41,7 +41,7 @@ const UserSchema = new mongoose.Schema(
     },
     defaultGroup: {
       type: String,
-      default: "",
+      default: "DIPES",
       trim: true,
     },
     defaultRecipient: {
@@ -57,6 +57,9 @@ const UserSchema = new mongoose.Schema(
       type: [RefreshTokenSubSchema],
       default: [],
     },
+
+    resetPasswordTokenHash: { type: String, default: null },
+    resetPasswordExpiresAt: { type: Date, default: null },
   },
   { timestamps: true },
 );
