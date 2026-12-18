@@ -1,0 +1,53 @@
+{
+  "appName": "Weekly Report",
+  "appSubtitle": "Task Management",
+  "nav": {
+    "business": "Workspace",
+    "system": "System",
+    "dashboard": "Dashboard",
+    "projects": "Projects",
+    "tasks": "Tasks",
+    "reports": "Export Reports",
+    "logs": "Activity Logs",
+    "settings": "Default Settings"
+  },
+  "actions": {
+    "create": "Create",
+    "edit": "Edit",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "retry": "Retry",
+    "resetFilter": "Reset filters",
+    "exportReport": "Export Report",
+    "logout": "Sign out"
+  },
+  "states": {
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "loadErrorTitle": "Failed to load data"
+  },
+  "pagination": {
+    "showing": "Showing {{from}}–{{to}} of {{total}} {{itemLabel}}",
+    "perPage": "Rows",
+    "firstPage": "First page",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "lastPage": "Last page"
+  },
+  "language": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "asyncSelect": {
+    "placeholder": "Select an option...",
+    "searchPlaceholder": "Search...",
+    "empty": "No matching results found.",
+    "loadingMore": "Loading more...",
+    "loadMore": "Load more",
+    "loadedCount": "Loaded {{loaded}} of {{total}}",
+    "clear": "Clear"
+  }
+}

@@ -1,10 +1,11 @@
 import dayjs from "dayjs";
 import { LogOut } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { DATE_FORMATS } from "@/constants";
 
 export function DashboardPage() {
   const { user, logout } = useAuth();
-  const todayLabel = dayjs().format("DD/MM/YYYY");
+  const todayLabel = dayjs().format(DATE_FORMATS.VN_DATE);
 
   return (
     <div className="min-h-screen bg-slate-50">

@@ -1,0 +1,25 @@
+{
+  "project": {
+    "CREATE": "Created project {{name}} (v{{version}})",
+    "UPDATE": "Updated project {{name}} (v{{version}})",
+    "ARCHIVE": "Archived project {{name}} (v{{version}})",
+    "UNARCHIVE": "Restored project {{name}} (v{{version}})",
+    "DELETE": "Deleted project {{name}} (v{{version}})"
+  },
+  "task": {
+    "CREATE": "Created task [{{code}}] {{title}}",
+    "UPDATE": "Updated task [{{code}}] {{title}}",
+    "DELETE": "Deleted task [{{code}}] {{title}}"
+  },
+  "work_log": {
+    "ADD_LOG": "Logged {{hours}}h on {{date}} for [{{code}}] {{title}}",
+    "UPDATE_LOG": "Updated log on {{date}} ({{hours}}h) for [{{code}}] {{title}}",
+    "DELETE_LOG": "Deleted log on {{date}} ({{hours}}h) from [{{code}}] {{title}}"
+  },
+  "weekly_report": {
+    "CREATE": "Saved weekly report ({{fromDate}} → {{toDate}})",
+    "UPDATE": "Updated weekly report ({{fromDate}} → {{toDate}})",
+    "DELETE": "Deleted weekly report ({{fromDate}} → {{toDate}})",
+    "EXPORT_DOCX": "Exported Word report: {{fileName}}"
+  }
+}

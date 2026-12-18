@@ -1,0 +1,53 @@
+{
+  "appName": "Weekly Report",
+  "appSubtitle": "Quản lý công việc",
+  "nav": {
+    "business": "Nghiệp vụ",
+    "system": "Hệ thống",
+    "dashboard": "Tổng quan",
+    "projects": "Dự án",
+    "tasks": "Công việc",
+    "reports": "Xuất báo cáo",
+    "logs": "Lịch sử hoạt động",
+    "settings": "Cài đặt mặc định"
+  },
+  "actions": {
+    "create": "Tạo mới",
+    "edit": "Chỉnh sửa",
+    "save": "Lưu thay đổi",
+    "cancel": "Hủy",
+    "confirm": "Xác nhận",
+    "delete": "Xóa",
+    "retry": "Thử lại",
+    "resetFilter": "Xóa bộ lọc",
+    "exportReport": "Xuất báo cáo",
+    "logout": "Đăng xuất"
+  },
+  "states": {
+    "loading": "Đang tải...",
+    "saving": "Đang lưu...",
+    "loadErrorTitle": "Không thể tải dữ liệu"
+  },
+  "pagination": {
+    "showing": "Hiển thị {{from}}–{{to}} / {{total}} {{itemLabel}}",
+    "perPage": "Hiển thị",
+    "firstPage": "Trang đầu",
+    "prevPage": "Trang trước",
+    "nextPage": "Trang sau",
+    "lastPage": "Trang cuối"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "asyncSelect": {
+    "placeholder": "Chọn mục...",
+    "searchPlaceholder": "Tìm kiếm...",
+    "empty": "Không tìm thấy kết quả phù hợp.",
+    "loadingMore": "Đang tải thêm...",
+    "loadMore": "Tải thêm",
+    "loadedCount": "Đã tải {{loaded}} / {{total}}",
+    "clear": "Bỏ chọn"
+  }
+}

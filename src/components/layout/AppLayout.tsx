@@ -17,22 +17,28 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { LanguageSwitcher } from "../shared/LanguageSwitcher";
+import { useTranslation } from "react-i18next";
+import type { ParseKeys } from "i18next";
 
-const routeTitles: Record<string, string> = {
-  "/": "Tổng quan",
-  "/tasks": "Công việc tuần",
-  "/reports": "Xuất báo cáo",
-  "/settings": "Cài đặt mặc định",
+const routeTitles: Record<string, ParseKeys<"common">> = {
+  "/": "nav.dashboard",
+  "/projects": "nav.projects",
+  "/tasks": "nav.tasks",
+  "/reports": "nav.reports",
+  "/settings": "nav.settings",
 };
 
 export function AppLayout() {
   const { pathname } = useLocation();
-  const currentTitle =
+  const { t } = useTranslation("common");
+
+  const currentTitle: ParseKeys<"common"> =
     routeTitles[pathname] ??
     Object.entries(routeTitles).find(
       ([path]) => path !== "/" && pathname.startsWith(path),
     )?.[1] ??
-    "Trang chủ";
+    "nav.dashboard";
 
   return (
     <TooltipProvider>
@@ -53,13 +59,13 @@ export function AppLayout() {
                   </BreadcrumbItem>
                   <BreadcrumbSeparator className="hidden md:block" />
                   <BreadcrumbItem>
-                    <BreadcrumbPage>{currentTitle}</BreadcrumbPage>
+                    <BreadcrumbPage>{t(currentTitle)}</BreadcrumbPage>
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
             </div>
 
-            <div className="flex items-center gap-2">
+            {/* <div className="flex items-center gap-2">
               <Button
                 size="sm"
                 variant="outline"
@@ -68,7 +74,8 @@ export function AppLayout() {
                 <FileDown className="size-4" />
                 <span className="hidden sm:inline">Xuất báo cáo</span>
               </Button>
-            </div>
+            </div> */}
+            <LanguageSwitcher />
           </header>
 
           <main className="flex-1 p-4 md:p-6">

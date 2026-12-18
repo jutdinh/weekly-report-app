@@ -7,6 +7,7 @@ import { LoginPage } from "@/pages/auth/LoginPage";
 import { ForgotPasswordPage } from "@/pages/auth/ForgotPasswordPage";
 import { ResetPasswordPage } from "@/pages/auth/ResetPasswordPage";
 import { DashboardPage } from "./pages/DashboardPage";
+import { ProjectsPage } from "./pages/projects/ProjectsPage";
 
 export function App() {
   return (
@@ -20,6 +21,7 @@ export function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<AppLayout />}>
               <Route path="/" element={<DashboardPage />} />
+              <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/tasks" element={<></>} />
               <Route path="/reports" element={<></>} />
               <Route path="/settings" element={<></>} />
@@ -29,7 +31,7 @@ export function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
-      <Toaster richColors position="bottom-right" />
+      <Toaster richColors position="top-right" closeButton />
     </AuthProvider>
   );
 }

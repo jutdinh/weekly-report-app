@@ -1,0 +1,25 @@
+{
+  "project": {
+    "CREATE": "Tạo dự án {{name}} (v{{version}})",
+    "UPDATE": "Cập nhật dự án {{name}} (v{{version}})",
+    "ARCHIVE": "Lưu trữ dự án {{name}} (v{{version}})",
+    "UNARCHIVE": "Khôi phục dự án {{name}} (v{{version}})",
+    "DELETE": "Xóa dự án {{name}} (v{{version}})"
+  },
+  "task": {
+    "CREATE": "Tạo công việc [{{code}}] {{title}}",
+    "UPDATE": "Cập nhật công việc [{{code}}] {{title}}",
+    "DELETE": "Xóa công việc [{{code}}] {{title}}"
+  },
+  "work_log": {
+    "ADD_LOG": "Ghi nhận {{hours}}h ngày {{date}} cho [{{code}}] {{title}}",
+    "UPDATE_LOG": "Cập nhật log ngày {{date}} ({{hours}}h) cho [{{code}}] {{title}}",
+    "DELETE_LOG": "Xóa log ngày {{date}} ({{hours}}h) khỏi [{{code}}] {{title}}"
+  },
+  "weekly_report": {
+    "CREATE": "Lưu báo cáo tuần ({{fromDate}} → {{toDate}})",
+    "UPDATE": "Cập nhật báo cáo tuần ({{fromDate}} → {{toDate}})",
+    "DELETE": "Xóa báo cáo tuần ({{fromDate}} → {{toDate}})",
+    "EXPORT_DOCX": "Xuất báo cáo Word: {{fileName}}"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "UNKNOWN": "Đã có lỗi xảy ra, vui lòng thử lại.",
+  "NETWORK_ERROR": "Không thể kết nối đến máy chủ.",
+  "NO_TOKEN": "Vui lòng đăng nhập để tiếp tục.",
+  "TOKEN_EXPIRED": "Phiên đăng nhập đã hết hạn.",
+  "INVALID_TOKEN": "Token xác thực không hợp lệ.",
+  "PROJECT_NOT_FOUND": "Không tìm thấy dự án.",
+  "PROJECT_DUPLICATE": "Dự án với phiên bản này đã tồn tại.",
+  "PROJECT_HAS_TASKS": "Dự án đang có {{count}} công việc liên kết. Hãy dùng chức năng Lưu trữ thay vì xóa.",
+  "TASK_NOT_FOUND": "Không tìm thấy công việc."
+}

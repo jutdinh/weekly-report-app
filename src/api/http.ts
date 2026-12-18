@@ -1,5 +1,6 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { tokenStorage } from "../utils/tokenStorage";
+import i18n from "@/i18n";
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -37,6 +38,7 @@ http.interceptors.request.use((config) => {
   const token = tokenStorage.getAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
+    config.headers["Accept-Language"] = i18n.resolvedLanguage || "vi";
   }
   return config;
 });

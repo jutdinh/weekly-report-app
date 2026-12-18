@@ -1,0 +1,73 @@
+{
+  "title": "Personal Projects",
+  "description": "Manage your projects, platforms, and versions for quick selection when logging weekly tasks.",
+  "itemLabel": "projects",
+  "tabs": {
+    "active": "Active",
+    "archived": "Archived",
+    "all": "All"
+  },
+  "filters": {
+    "searchPlaceholder": "Search project name, version...",
+    "allPlatforms": "All platforms",
+    "sortUpdatedDesc": "Recently updated",
+    "sortCreatedDesc": "Newest first",
+    "sortNameAsc": "Name (A → Z)",
+    "sortNameDesc": "Name (Z → A)",
+    "sortVersionDesc": "Version (high → low)"
+  },
+  "table": {
+    "name": "Project name",
+    "platforms": "Platforms",
+    "version": "Version",
+    "updatedAt": "Updated",
+    "actions": "Actions",
+    "archivedBadge": "Archived"
+  },
+  "actions": {
+    "create": "New Project",
+    "createFirst": "Create first project",
+    "archive": "Archive",
+    "unarchive": "Restore",
+    "delete": "Delete project"
+  },
+  "dialog": {
+    "createTitle": "Create new project",
+    "editTitle": "Edit project",
+    "subtitle": "This information appears in the project header when exporting your weekly Word report.",
+    "nameLabel": "Project name",
+    "namePlaceholder": "e.g. DA-JVF-01-25 or DA-SANGTAO-06-26_DKPHARMA",
+    "versionLabel": "Version",
+    "versionPlaceholder": "e.g. 1.0.2.7",
+    "versionHint": "Previously saved weekly reports retain their original version snapshot.",
+    "platformsLabel": "Platforms (multi-select)",
+    "platformOtherLabel": "Other platform note (optional)",
+    "platformOtherPlaceholder": "e.g. Web API, Firmware..."
+  },
+  "confirmDelete": {
+    "title": "Delete this project?",
+    "description": "Are you sure you want to delete {{name}} (v{{version}})? If it has linked tasks, use Archive instead."
+  },
+  "empty": {
+    "title": "No projects yet",
+    "filtered": "No projects match the current filters.",
+    "default": "Create your first project to start logging tasks and exporting weekly reports."
+  },
+  "toast": {
+    "created": "Created project {{name}} (v{{version}})",
+    "updated": "Updated project {{name}}",
+    "archived": "Archived project {{name}}",
+    "unarchived": "Restored project {{name}}",
+    "deleted": "Deleted project {{name}}"
+  },
+  "validation": {
+    "nameMin": "Project name must be at least 2 characters",
+    "nameMax": "Project name must be at most 120 characters",
+    "nameInvalid": "Project name can only contain letters, numbers, spaces, and . _ - / ( )",
+    "platformsMin": "Please select at least 1 platform",
+    "platformOtherMax": "Other platform note must be at most 80 characters",
+    "versionRequired": "Please enter a version",
+    "versionMax": "Version must be at most 32 characters",
+    "versionInvalid": "Version can only contain letters, numbers, and . _ - (e.g. 1.0.2.7)"
+  }
+}

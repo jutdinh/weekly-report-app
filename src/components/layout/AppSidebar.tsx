@@ -3,6 +3,7 @@ import {
   CalendarCheck2,
   ChevronsUpDown,
   FileSpreadsheet,
+  FolderKanban,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -32,32 +33,22 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { useTranslation } from "react-i18next";
 
 const mainNavItems = [
-  {
-    title: "Tổng quan",
-    url: "/",
-    icon: LayoutDashboard,
-  },
-  {
-    title: "Công việc tuần",
-    url: "/tasks",
-    icon: CalendarCheck2,
-  },
-  {
-    title: "Xuất báo cáo",
-    url: "/reports",
-    icon: FileSpreadsheet,
-  },
-];
+  { title: "nav.dashboard", url: "/", icon: LayoutDashboard },
+  { title: "nav.projects", url: "/projects", icon: FolderKanban },
+  { title: "nav.tasks", url: "/tasks", icon: CalendarCheck2 },
+  { title: "nav.reports", url: "/reports", icon: FileSpreadsheet },
+] as const;
 
 const configNavItems = [
   {
-    title: "Cài đặt mặc định",
+    title: "nav.settings",
     url: "/settings",
     icon: Settings,
   },
-];
+] as const;
 
 function getInitials(name?: string, username?: string) {
   const source = (name || username || "U").trim();
@@ -72,6 +63,7 @@ export function AppSidebar() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const { t } = useTranslation("common");
 
   const displayName = user?.name || user?.username || "Người dùng";
   const subText = user?.defaultGroup || user?.username || "";
@@ -107,7 +99,7 @@ export function AppSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Nghiệp vụ</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("nav.business")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {mainNavItems.map((item) => {
@@ -124,7 +116,7 @@ export function AppSidebar() {
                       render={<Link to={item.url} />}
                     >
                       <item.icon />
-                      <span>{item.title}</span>
+                      <span>{t(item.title)}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
@@ -134,7 +126,7 @@ export function AppSidebar() {
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel>Hệ thống</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("nav.system")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {configNavItems.map((item) => {
@@ -148,7 +140,7 @@ export function AppSidebar() {
                       render={<Link to={item.url} />}
                     >
                       <item.icon className="size-5! shrink-0" />
-                      <span>{item.title}</span>
+                      <span>{t(item.title)}</span>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 );
@@ -166,7 +158,7 @@ export function AppSidebar() {
                 render={
                   <SidebarMenuButton
                     size="lg"
-                    className="data-[popup-open]:bg-sidebar-accent data-[popup-open]:text-sidebar-accent-foreground"
+                    className="data-popup-open:bg-sidebar-accent data-popup-open:text-sidebar-accent-foreground"
                   />
                 }
               >

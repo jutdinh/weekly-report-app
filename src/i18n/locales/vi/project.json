@@ -1,0 +1,73 @@
+{
+  "title": "Dự án cá nhân",
+  "description": "Quản lý danh mục dự án, nền tảng và phiên bản để chọn nhanh khi ghi nhận công việc tuần.",
+  "itemLabel": "dự án",
+  "tabs": {
+    "active": "Đang hoạt động",
+    "archived": "Đã lưu trữ",
+    "all": "Tất cả"
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm tên dự án, version...",
+    "allPlatforms": "Tất cả nền tảng",
+    "sortUpdatedDesc": "Mới cập nhật",
+    "sortCreatedDesc": "Mới tạo nhất",
+    "sortNameAsc": "Tên dự án (A → Z)",
+    "sortNameDesc": "Tên dự án (Z → A)",
+    "sortVersionDesc": "Phiên bản (cao → thấp)"
+  },
+  "table": {
+    "name": "Tên dự án",
+    "platforms": "Nền tảng",
+    "version": "Phiên bản",
+    "updatedAt": "Cập nhật",
+    "actions": "Thao tác",
+    "archivedBadge": "Lưu trữ"
+  },
+  "actions": {
+    "create": "Tạo dự án",
+    "createFirst": "Tạo dự án đầu tiên",
+    "archive": "Lưu trữ",
+    "unarchive": "Khôi phục",
+    "delete": "Xóa dự án"
+  },
+  "dialog": {
+    "createTitle": "Tạo dự án mới",
+    "editTitle": "Chỉnh sửa dự án",
+    "subtitle": "Thông tin này hiển thị ở thanh tiêu đề khối dự án khi xuất file Word báo cáo tuần.",
+    "nameLabel": "Tên dự án (Project name)",
+    "namePlaceholder": "VD: DA-JVF-01-25 hoặc DA-SANGTAO-06-26_DKPHARMA",
+    "versionLabel": "Phiên bản (Version)",
+    "versionPlaceholder": "VD: 1.0.2.7",
+    "versionHint": "Các báo cáo tuần đã xuất trước đó giữ nguyên snapshot cũ khi bạn nâng phiên bản.",
+    "platformsLabel": "Nền tảng (có thể chọn nhiều)",
+    "platformOtherLabel": "Ghi chú nền tảng Other (tùy chọn)",
+    "platformOtherPlaceholder": "VD: Web API, Firmware..."
+  },
+  "confirmDelete": {
+    "title": "Xác nhận xóa dự án?",
+    "description": "Bạn có chắc muốn xóa dự án {{name}} (v{{version}})? Nếu dự án đã có công việc liên kết, hãy dùng chức năng Lưu trữ thay vì xóa."
+  },
+  "empty": {
+    "title": "Chưa có dự án nào",
+    "filtered": "Không tìm thấy dự án khớp với bộ lọc hiện tại.",
+    "default": "Tạo dự án đầu tiên để bắt đầu nhập công việc và xuất báo cáo tuần."
+  },
+  "toast": {
+    "created": "Đã tạo dự án {{name}} (v{{version}})",
+    "updated": "Đã cập nhật dự án {{name}}",
+    "archived": "Đã lưu trữ dự án {{name}}",
+    "unarchived": "Đã khôi phục dự án {{name}}",
+    "deleted": "Đã xóa dự án {{name}}"
+  },
+  "validation": {
+    "nameMin": "Tên dự án tối thiểu 2 ký tự",
+    "nameMax": "Tên dự án tối đa 120 ký tự",
+    "nameInvalid": "Tên dự án chỉ gồm chữ, số, khoảng trắng và ký tự . _ - / ( )",
+    "platformsMin": "Vui lòng chọn ít nhất 1 nền tảng",
+    "platformOtherMax": "Mô tả nền tảng khác tối đa 80 ký tự",
+    "versionRequired": "Vui lòng nhập phiên bản",
+    "versionMax": "Phiên bản tối đa 32 ký tự",
+    "versionInvalid": "Phiên bản chỉ gồm chữ, số và ký tự . _ - (VD: 1.0.2.7)"
+  }
+}
