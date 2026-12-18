@@ -1,0 +1,129 @@
+{
+  "title": "Công việc tuần",
+  "description": "Kéo thả trạng thái trên Kanban, chấm công nhanh theo ngày trên Lịch giờ và đồng bộ thẳng vào báo cáo tuần.",
+  "itemLabel": "công việc",
+  "views": {
+    "kanban": "Kanban",
+    "timesheet": "Lịch giờ tuần",
+    "table": "Bảng"
+  },
+  "statuses": {
+    "todo": "Chờ làm",
+    "in_progress": "Đang thực hiện",
+    "pending": "Tồn đọng",
+    "done": "Hoàn thành"
+  },
+  "kpi": {
+    "totalTasks": "Tổng công việc",
+    "periodHours": "Giờ làm kỳ lọc",
+    "inProgress": "Đang làm",
+    "pending": "Tồn đọng",
+    "done": "Hoàn thành",
+    "targetHint": "Mục tiêu 40h/tuần"
+  },
+  "datePresets": {
+    "thisWeek": "Tuần này",
+    "lastWeek": "Tuần trước",
+    "allTime": "Tất cả",
+    "from": "Từ ngày",
+    "to": "Đến ngày"
+  },
+  "filters": {
+    "searchPlaceholder": "Tìm mã CV, tên công việc, chi tiết...",
+    "allProjects": "Tất cả dự án",
+    "allStatuses": "Tất cả trạng thái",
+    "sortOrderAsc": "Thứ tự Kanban",
+    "sortUpdatedDesc": "Mới cập nhật",
+    "sortProgressDesc": "Tiến độ cao → thấp",
+    "sortTitleAsc": "Tên công việc (A → Z)"
+  },
+  "actions": {
+    "create": "Tạo công việc",
+    "quickAdd": "Thêm nhanh",
+    "logHours": "Log giờ",
+    "duplicate": "Nhân bản",
+    "delete": "Xóa công việc",
+    "addLogRow": "Thêm ngày làm",
+    "clearHours": "Xóa giờ ngày này"
+  },
+  "table": {
+    "project": "Dự án",
+    "task": "Công việc",
+    "status": "Trạng thái",
+    "hours": "Giờ làm",
+    "progress": "Tiến độ",
+    "actions": "Thao tác"
+  },
+  "timesheet": {
+    "taskColumn": "Công việc / Dự án",
+    "totalColumn": "Tổng tuần",
+    "dailyTotal": "Tổng giờ theo ngày",
+    "clickToEdit": "Nhấn để nhập giờ",
+    "hoursLabel": "Số giờ làm",
+    "noteLabel": "Ghi chú (tùy chọn)",
+    "notePlaceholder": "VD: Fix bug đồng bộ..."
+  },
+  "drawer": {
+    "createTitle": "Tạo công việc mới",
+    "editTitle": "Chi tiết công việc",
+    "subtitle": "Dữ liệu này được tự động gom vào bảng công việc và bảng Pending khi xuất Word.",
+    "projectLabel": "Dự án",
+    "projectPlaceholder": "Chọn dự án...",
+    "codeLabel": "Mã CV",
+    "codePlaceholder": "VD: YCKT.DPS26-000082 hoặc N/A",
+    "statusLabel": "Trạng thái",
+    "titleLabel": "Tên công việc",
+    "titlePlaceholder": "Nhập tên đầu việc ngắn gọn...",
+    "detailsLabel": "Chi tiết công việc",
+    "detailsPlaceholder": "Mô tả chi tiết hoặc gạch đầu dòng các hạng mục đã làm...",
+    "docLinkLabel": "Link tài liệu",
+    "docLinkPlaceholder": "VD: \\\\192.168.11.253\\mlg-office\\... hoặc URL",
+    "fileNameLabel": "Tên file đính kèm",
+    "fileNamePlaceholder": "VD: WriteLog_Optimization_v10",
+    "startDateLabel": "Ngày bắt đầu",
+    "endDateLabel": "Ngày kết thúc",
+    "progressLabel": "Tiến độ (%)",
+    "supportIssueLabel": "Vấn đề cần hỗ trợ (nếu có)",
+    "supportIssuePlaceholder": "Để trống nếu không có vướng mắc...",
+    "pendingToggle": "Đưa vào bảng Pending từ tuần trước",
+    "pendingStatusLabel": "Hiện trạng công việc",
+    "pendingStatusPlaceholder": "VD: Đã xong 70%, chờ BA chốt luồng...",
+    "nextStepLabel": "Bước tiếp theo",
+    "nextStepPlaceholder": "VD: Họp chốt với BA và hoàn thiện bản cuối",
+    "requiredEndDateLabel": "Hạn hoàn thành theo yêu cầu",
+    "workLogsTitle": "Nhật ký giờ làm (Work Logs)",
+    "workLogsEmpty": "Chưa có dòng giờ làm nào.",
+    "logDate": "Ngày",
+    "logHours": "Giờ",
+    "logNote": "Ghi chú"
+  },
+  "confirmDelete": {
+    "title": "Xác nhận xóa công việc?",
+    "description": "Bạn có chắc muốn xóa công việc [{{code}}] {{title}}? Toàn bộ nhật ký giờ làm gắn với công việc này cũng sẽ bị xóa."
+  },
+  "empty": {
+    "title": "Chưa có công việc nào",
+    "filtered": "Không tìm thấy công việc khớp với bộ lọc hiện tại.",
+    "default": "Tạo công việc đầu tiên để bắt đầu theo dõi tiến độ và chấm công theo ngày.",
+    "columnEmpty": "Kéo thẻ vào đây hoặc bấm Thêm nhanh"
+  },
+  "toast": {
+    "created": "Đã tạo công việc [{{code}}] {{title}}",
+    "updated": "Đã cập nhật công việc [{{code}}] {{title}}",
+    "deleted": "Đã xóa công việc [{{code}}] {{title}}",
+    "duplicated": "Đã nhân bản công việc {{title}}",
+    "moved": "Đã chuyển sang \"{{status}}\"",
+    "logSaved": "Đã lưu {{hours}}h ngày {{date}}",
+    "logDeleted": "Đã xóa log ngày {{date}}"
+  },
+  "validation": {
+    "projectRequired": "Vui lòng chọn dự án",
+    "titleMin": "Tên công việc tối thiểu 2 ký tự",
+    "titleMax": "Tên công việc tối đa 200 ký tự",
+    "codeMax": "Mã công việc tối đa 60 ký tự",
+    "progressRange": "Tiến độ phải nằm trong khoảng 0 – 100%",
+    "dateOrderInvalid": "Ngày kết thúc phải lớn hơn hoặc bằng ngày bắt đầu",
+    "logDateRequired": "Vui lòng chọn ngày làm việc",
+    "logHoursRange": "Số giờ phải lớn hơn 0 và tối đa 24h"
+  }
+}

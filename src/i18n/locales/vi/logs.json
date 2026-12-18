@@ -1,25 +1,64 @@
 {
-  "project": {
-    "CREATE": "Tạo dự án {{name}} (v{{version}})",
-    "UPDATE": "Cập nhật dự án {{name}} (v{{version}})",
-    "ARCHIVE": "Lưu trữ dự án {{name}} (v{{version}})",
-    "UNARCHIVE": "Khôi phục dự án {{name}} (v{{version}})",
-    "DELETE": "Xóa dự án {{name}} (v{{version}})"
+  "title": "Lịch sử hoạt động",
+  "description": "Theo dõi toàn bộ thay đổi dự án, công việc, log giờ làm và lịch sử xuất báo cáo.",
+  "itemLabel": "bản ghi",
+  "filters": {
+    "searchPlaceholder": "Tìm theo nội dung hoạt động...",
+    "allEntities": "Tất cả đối tượng",
+    "allActions": "Tất cả hành động"
   },
-  "task": {
-    "CREATE": "Tạo công việc [{{code}}] {{title}}",
-    "UPDATE": "Cập nhật công việc [{{code}}] {{title}}",
-    "DELETE": "Xóa công việc [{{code}}] {{title}}"
+  "entities": {
+    "project": "Dự án",
+    "task": "Công việc",
+    "work_log": "Giờ làm",
+    "weekly_report": "Báo cáo tuần",
+    "auth": "Tài khoản"
   },
-  "work_log": {
-    "ADD_LOG": "Ghi nhận {{hours}}h ngày {{date}} cho [{{code}}] {{title}}",
-    "UPDATE_LOG": "Cập nhật log ngày {{date}} ({{hours}}h) cho [{{code}}] {{title}}",
-    "DELETE_LOG": "Xóa log ngày {{date}} ({{hours}}h) khỏi [{{code}}] {{title}}"
+  "actions": {
+    "CREATE": "Tạo mới",
+    "UPDATE": "Cập nhật",
+    "DELETE": "Xóa",
+    "ARCHIVE": "Lưu trữ",
+    "UNARCHIVE": "Khôi phục",
+    "ADD_LOG": "Thêm log",
+    "UPDATE_LOG": "Sửa log",
+    "DELETE_LOG": "Xóa log",
+    "EXPORT_DOCX": "Xuất Word"
   },
-  "weekly_report": {
-    "CREATE": "Lưu báo cáo tuần ({{fromDate}} → {{toDate}})",
-    "UPDATE": "Cập nhật báo cáo tuần ({{fromDate}} → {{toDate}})",
-    "DELETE": "Xóa báo cáo tuần ({{fromDate}} → {{toDate}})",
-    "EXPORT_DOCX": "Xuất báo cáo Word: {{fileName}}"
+  "table": {
+    "time": "Thời gian",
+    "entity": "Đối tượng",
+    "action": "Hành động",
+    "summary": "Chi tiết"
+  },
+  "empty": {
+    "title": "Chưa có lịch sử hoạt động",
+    "filtered": "Không có bản ghi nào khớp với bộ lọc hiện tại.",
+    "default": "Các thao tác tạo/sửa/xóa sẽ được ghi nhận tự động tại đây."
+  },
+  "templates": {
+    "project": {
+      "CREATE": "Tạo dự án {{name}} (v{{version}})",
+      "UPDATE": "Cập nhật dự án {{name}} (v{{version}})",
+      "ARCHIVE": "Lưu trữ dự án {{name}} (v{{version}})",
+      "UNARCHIVE": "Khôi phục dự án {{name}} (v{{version}})",
+      "DELETE": "Xóa dự án {{name}} (v{{version}})"
+    },
+    "task": {
+      "CREATE": "Tạo công việc [{{code}}] {{title}}",
+      "UPDATE": "Cập nhật công việc [{{code}}] {{title}}",
+      "DELETE": "Xóa công việc [{{code}}] {{title}}"
+    },
+    "work_log": {
+      "ADD_LOG": "Ghi nhận {{hours}}h ngày {{date}} cho [{{code}}] {{title}}",
+      "UPDATE_LOG": "Cập nhật log ngày {{date}} ({{hours}}h) cho [{{code}}] {{title}}",
+      "DELETE_LOG": "Xóa log ngày {{date}} ({{hours}}h) khỏi [{{code}}] {{title}}"
+    },
+    "weekly_report": {
+      "CREATE": "Lưu báo cáo tuần ({{fromDate}} → {{toDate}})",
+      "UPDATE": "Cập nhật báo cáo tuần ({{fromDate}} → {{toDate}})",
+      "DELETE": "Xóa báo cáo tuần ({{fromDate}} → {{toDate}})",
+      "EXPORT_DOCX": "Xuất báo cáo Word: {{fileName}}"
+    }
   }
 }

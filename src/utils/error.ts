@@ -17,7 +17,7 @@ export function getApiErrorMessage(error: unknown, fallback?: string): string {
 
     const { code, message, params } = error.response.data ?? {};
     if (code && i18n.exists(`errors:${code}`)) {
-      return i18n.t(`errors:${code}`, params);
+      return i18n.t(`errors:${code}` as never, params as never);
     }
 
     return message || defaultFallback;

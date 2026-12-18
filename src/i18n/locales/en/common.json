@@ -6,7 +6,7 @@
     "system": "System",
     "dashboard": "Dashboard",
     "projects": "Projects",
-    "tasks": "Tasks",
+    "tasks": "Weekly Tasks",
     "reports": "Export Reports",
     "logs": "Activity Logs",
     "settings": "Default Settings"
@@ -21,25 +21,39 @@
     "retry": "Retry",
     "resetFilter": "Reset filters",
     "exportReport": "Export Report",
-    "logout": "Sign out"
+    "logout": "Sign out",
+    "loggingOut": "Signing out...",
+    "viewAll": "View all"
   },
   "states": {
     "loading": "Loading...",
     "saving": "Saving...",
-    "loadErrorTitle": "Failed to load data"
+    "loadErrorTitle": "Failed to load data",
+    "comingSoonTitle": "In progress",
+    "comingSoonDesc": "This module will be added in the next step."
+  },
+  "dashboard": {
+    "welcome": "Welcome back, {{name}}",
+    "subtitle": "Quick overview of your projects and weekly reporting workflow.",
+    "activeProjects": "Active projects",
+    "archivedProjects": "Archived projects",
+    "recentLogs": "Recent activities",
+    "recentProjectsTitle": "Recently updated projects",
+    "recentProjectsDesc": "Open Projects to manage versions and platforms.",
+    "quickActionsTitle": "Quick actions",
+    "manageProjects": "Manage projects",
+    "manageTasks": "Log weekly tasks",
+    "openReports": "Build & export Word report",
+    "openLogs": "View activity logs"
   },
   "pagination": {
     "showing": "Showing {{from}}–{{to}} of {{total}} {{itemLabel}}",
     "perPage": "Rows",
+    "pageOf": "Page {{page}} of {{totalPages}}",
     "firstPage": "First page",
     "prevPage": "Previous page",
     "nextPage": "Next page",
     "lastPage": "Last page"
-  },
-  "language": {
-    "label": "Language",
-    "vi": "Tiếng Việt",
-    "en": "English"
   },
   "asyncSelect": {
     "placeholder": "Select an option...",
@@ -49,5 +63,10 @@
     "loadMore": "Load more",
     "loadedCount": "Loaded {{loaded}} of {{total}}",
     "clear": "Clear"
+  },
+  "language": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English"
   }
 }

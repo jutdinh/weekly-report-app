@@ -31,7 +31,7 @@ export function TableSkeleton({ columns, rows = 5 }: TableSkeletonProps) {
             <TableRow key={rowIdx}>
               {Array.from({ length: columns }).map((__, colIdx) => (
                 <TableCell key={colIdx}>
-                  <Skeleton className="h-5 w-full max-w-[180px]" />
+                  <Skeleton className="h-5 w-full max-w-45" />
                 </TableCell>
               ))}
             </TableRow>

@@ -1,6 +1,6 @@
 {
   "title": "Dự án cá nhân",
-  "description": "Quản lý danh mục dự án, nền tảng và phiên bản để chọn nhanh khi ghi nhận công việc tuần.",
+  "description": "Quản lý danh mục dự án, nền tảng và phiên bản để chọn nhanh khi ghi nhận công việc.",
   "itemLabel": "dự án",
   "tabs": {
     "active": "Đang hoạt động",
@@ -35,7 +35,7 @@
     "createTitle": "Tạo dự án mới",
     "editTitle": "Chỉnh sửa dự án",
     "subtitle": "Thông tin này hiển thị ở thanh tiêu đề khối dự án khi xuất file Word báo cáo tuần.",
-    "nameLabel": "Tên dự án (Project name)",
+    "nameLabel": "Tên dự án",
     "namePlaceholder": "VD: DA-JVF-01-25 hoặc DA-SANGTAO-06-26_DKPHARMA",
     "versionLabel": "Phiên bản (Version)",
     "versionPlaceholder": "VD: 1.0.2.7",

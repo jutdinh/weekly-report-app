@@ -3,102 +3,130 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
+import axios from "axios";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  authApi,
-  type AuthUser,
-  type LoginPayload,
-  type MessageResponse,
-  type RegisterPayload,
-} from "../api/authApi";
-import { tokenStorage } from "../utils/tokenStorage";
+  authKeys,
+  useLoginMutation,
+  useLogoutMutation,
+  useMeQuery,
+} from "@/hooks/useAuthQueries";
+import type { AuthUser, LoginPayload } from "@/types";
+import { tokenStorage } from "@/utils/tokenStorage";
 
 interface AuthContextValue {
   user: AuthUser | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (payload: LoginPayload) => Promise<void>;
-  register: (payload: RegisterPayload) => Promise<void>;
+  isLoggingIn: boolean;
+  isLoggingOut: boolean;
+  login: (payload: LoginPayload) => Promise<AuthUser>;
   logout: () => Promise<void>;
-  forgotPassword: (identifier: string) => Promise<MessageResponse>;
-  resetPassword: (
-    token: string,
-    newPassword: string,
-  ) => Promise<MessageResponse>;
+  refreshUser: () => Promise<void>;
+  setUserData: (user: AuthUser) => void;
 }
 
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [hasToken, setHasToken] = useState<boolean>(() =>
+    Boolean(tokenStorage.getAccessToken()),
+  );
+
+  const meQuery = useMeQuery(hasToken);
+  const loginMutation = useLoginMutation();
+  const logoutMutation = useLogoutMutation();
 
   useEffect(() => {
-    let mounted = true;
-    const hasToken =
-      Boolean(tokenStorage.getAccessToken()) ||
-      Boolean(tokenStorage.getRefreshToken());
+    if (!meQuery.isError) return;
 
-    if (!hasToken) {
-      setIsLoading(false);
-      return;
+    const status = axios.isAxiosError(meQuery.error)
+      ? meQuery.error.response?.status
+      : undefined;
+
+    if (status === 401 || status === 403) {
+      tokenStorage.clearTokens();
+      setHasToken(false);
+      queryClient.removeQueries({ queryKey: authKeys.me() });
     }
+  }, [meQuery.isError, meQuery.error, queryClient]);
 
-    authApi
-      .getMe()
-      .then((profile) => {
-        if (mounted) setUser(profile);
-      })
-      .catch(() => {
-        if (mounted) setUser(null);
-      })
-      .finally(() => {
-        if (mounted) setIsLoading(false);
-      });
-
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
-  const login = useCallback(async (payload: LoginPayload) => {
-    const res = await authApi.login(payload);
-    setUser(res.user);
-  }, []);
-
-  const register = useCallback(async (payload: RegisterPayload) => {
-    const res = await authApi.register(payload);
-    setUser(res.user);
-  }, []);
+  const login = useCallback(
+    async (payload: LoginPayload) => {
+      const res = await loginMutation.mutateAsync(payload);
+      setHasToken(true);
+      return res.user;
+    },
+    [loginMutation],
+  );
 
   const logout = useCallback(async () => {
-    await authApi.logout();
-    queryClient.clear();
-    setUser(null);
+    try {
+      await logoutMutation.mutateAsync();
+    } catch {
+      // onSettled trong useLogoutMutation đã clear token và cache
+    } finally {
+      setHasToken(false);
+    }
+  }, [logoutMutation]);
+
+  const refreshUser = useCallback(async () => {
+    const token = tokenStorage.getAccessToken();
+    if (!token) {
+      setHasToken(false);
+      queryClient.removeQueries({ queryKey: authKeys.me() });
+      return;
+    }
+    setHasToken(true);
+    await queryClient.invalidateQueries({ queryKey: authKeys.me() });
   }, [queryClient]);
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: Boolean(user),
-        isLoading,
-        login,
-        register,
-        logout,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  const setUserData = useCallback(
+    (nextUser: AuthUser) => {
+      queryClient.setQueryData<AuthUser>(authKeys.me(), nextUser);
+    },
+    [queryClient],
   );
+
+  const user = hasToken ? (meQuery.data ?? null) : null;
+  const isLoading = hasToken && meQuery.isLoading;
+
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      isAuthenticated: Boolean(user),
+      isLoading,
+      isLoggingIn: loginMutation.isPending,
+      isLoggingOut: logoutMutation.isPending,
+      login,
+      logout,
+      refreshUser,
+      setUserData,
+    }),
+    [
+      user,
+      isLoading,
+      loginMutation.isPending,
+      logoutMutation.isPending,
+      login,
+      logout,
+      refreshUser,
+      setUserData,
+    ],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth(): AuthContextValue {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth phải nằm trong AuthProvider");
+  if (!ctx) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
   return ctx;
 }

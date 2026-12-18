@@ -1,25 +1,64 @@
 {
-  "project": {
-    "CREATE": "Created project {{name}} (v{{version}})",
-    "UPDATE": "Updated project {{name}} (v{{version}})",
-    "ARCHIVE": "Archived project {{name}} (v{{version}})",
-    "UNARCHIVE": "Restored project {{name}} (v{{version}})",
-    "DELETE": "Deleted project {{name}} (v{{version}})"
+  "title": "Activity Logs",
+  "description": "Audit trail for projects, tasks, work logs, and exported weekly reports.",
+  "itemLabel": "entries",
+  "filters": {
+    "searchPlaceholder": "Search activity summary...",
+    "allEntities": "All entities",
+    "allActions": "All actions"
   },
-  "task": {
-    "CREATE": "Created task [{{code}}] {{title}}",
-    "UPDATE": "Updated task [{{code}}] {{title}}",
-    "DELETE": "Deleted task [{{code}}] {{title}}"
+  "entities": {
+    "project": "Project",
+    "task": "Task",
+    "work_log": "Work log",
+    "weekly_report": "Weekly report",
+    "auth": "Auth"
   },
-  "work_log": {
-    "ADD_LOG": "Logged {{hours}}h on {{date}} for [{{code}}] {{title}}",
-    "UPDATE_LOG": "Updated log on {{date}} ({{hours}}h) for [{{code}}] {{title}}",
-    "DELETE_LOG": "Deleted log on {{date}} ({{hours}}h) from [{{code}}] {{title}}"
+  "actions": {
+    "CREATE": "Create",
+    "UPDATE": "Update",
+    "DELETE": "Delete",
+    "ARCHIVE": "Archive",
+    "UNARCHIVE": "Restore",
+    "ADD_LOG": "Add log",
+    "UPDATE_LOG": "Update log",
+    "DELETE_LOG": "Delete log",
+    "EXPORT_DOCX": "Export DOCX"
   },
-  "weekly_report": {
-    "CREATE": "Saved weekly report ({{fromDate}} → {{toDate}})",
-    "UPDATE": "Updated weekly report ({{fromDate}} → {{toDate}})",
-    "DELETE": "Deleted weekly report ({{fromDate}} → {{toDate}})",
-    "EXPORT_DOCX": "Exported Word report: {{fileName}}"
+  "table": {
+    "time": "Time",
+    "entity": "Entity",
+    "action": "Action",
+    "summary": "Summary"
+  },
+  "empty": {
+    "title": "No activity logs yet",
+    "filtered": "No entries match your current filters.",
+    "default": "Create, update, and export actions will be tracked here automatically."
+  },
+  "templates": {
+    "project": {
+      "CREATE": "Created project {{name}} (v{{version}})",
+      "UPDATE": "Updated project {{name}} (v{{version}})",
+      "ARCHIVE": "Archived project {{name}} (v{{version}})",
+      "UNARCHIVE": "Restored project {{name}} (v{{version}})",
+      "DELETE": "Deleted project {{name}} (v{{version}})"
+    },
+    "task": {
+      "CREATE": "Created task [{{code}}] {{title}}",
+      "UPDATE": "Updated task [{{code}}] {{title}}",
+      "DELETE": "Deleted task [{{code}}] {{title}}"
+    },
+    "work_log": {
+      "ADD_LOG": "Logged {{hours}}h on {{date}} for [{{code}}] {{title}}",
+      "UPDATE_LOG": "Updated log on {{date}} ({{hours}}h) for [{{code}}] {{title}}",
+      "DELETE_LOG": "Deleted log on {{date}} ({{hours}}h) from [{{code}}] {{title}}"
+    },
+    "weekly_report": {
+      "CREATE": "Saved weekly report ({{fromDate}} → {{toDate}})",
+      "UPDATE": "Updated weekly report ({{fromDate}} → {{toDate}})",
+      "DELETE": "Deleted weekly report ({{fromDate}} → {{toDate}})",
+      "EXPORT_DOCX": "Exported Word report: {{fileName}}"
+    }
   }
 }

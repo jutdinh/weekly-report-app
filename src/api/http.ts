@@ -1,76 +1,81 @@
-import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
-import { tokenStorage } from "../utils/tokenStorage";
+import axios, { type AxiosError, type InternalAxiosRequestConfig } from "axios";
 import i18n from "@/i18n";
+import { ROUTES, STORAGE_KEYS } from "@/constants";
+import { tokenStorage } from "@/utils/tokenStorage";
 
-const BASE_URL = import.meta.env.VITE_API_URL;
-
-export const http = axios.create({
-  baseURL: BASE_URL,
-  timeout: 20000,
-});
-
-interface RetryRequestConfig extends InternalAxiosRequestConfig {
+interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
 }
 
-let isRefreshing = false;
-let pendingQueue: Array<{
-  resolve: (token: string) => void;
-  reject: (err: unknown) => void;
-}> = [];
+const API_BASE_URL = import.meta.env.VITE_API_URL;
 
-function resolveQueue(error: unknown, newToken: string | null = null) {
-  pendingQueue.forEach((item) => {
-    if (error) item.reject(error);
-    else if (newToken) item.resolve(newToken);
-  });
-  pendingQueue = [];
-}
-
-function redirectToLogin(reason: string) {
-  tokenStorage.clear(reason);
-  if (window.location.pathname !== "/login") {
-    window.location.replace("/login");
-  }
-}
+export const http = axios.create({
+  baseURL: API_BASE_URL,
+  timeout: 15_000,
+  headers: {
+    "Content-Type": "application/json",
+  },
+});
 
 http.interceptors.request.use((config) => {
   const token = tokenStorage.getAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
-    config.headers["Accept-Language"] = i18n.resolvedLanguage || "vi";
   }
+  config.headers["Accept-Language"] = i18n.resolvedLanguage || "vi";
   return config;
 });
 
+let isRefreshing = false;
+let failedQueue: {
+  resolve: (token: string) => void;
+  reject: (err: unknown) => void;
+}[] = [];
+
+function processQueue(error: unknown, token: string | null) {
+  failedQueue.forEach((prom) => {
+    if (error || !token) {
+      prom.reject(error);
+    } else {
+      prom.resolve(token);
+    }
+  });
+  failedQueue = [];
+}
+
+function redirectToLoginWithReason(reason: string) {
+  tokenStorage.clearTokens();
+  sessionStorage.setItem(STORAGE_KEYS.SESSION_REASON, reason);
+  if (window.location.pathname !== ROUTES.LOGIN) {
+    window.location.href = ROUTES.LOGIN;
+  }
+}
+
 http.interceptors.response.use(
   (response) => response,
-  async (error: AxiosError<{ code?: string; message?: string }>) => {
-    const originalRequest = error.config as RetryRequestConfig | undefined;
+  async (error: AxiosError<{ code?: string }>) => {
+    const originalRequest = error.config as RetryableRequestConfig | undefined;
     const status = error.response?.status;
     const code = error.response?.data?.code;
 
-    const isAuthPath =
-      originalRequest?.url?.includes("/auth/login") ||
-      originalRequest?.url?.includes("/auth/register") ||
-      originalRequest?.url?.includes("/auth/refresh");
-
     if (
-      originalRequest &&
-      !isAuthPath &&
       status === 401 &&
       code === "TOKEN_EXPIRED" &&
+      originalRequest &&
       !originalRequest._retry
     ) {
+      const refreshToken = tokenStorage.getRefreshToken();
+      if (!refreshToken) {
+        redirectToLoginWithReason("TOKEN_EXPIRED");
+        return Promise.reject(error);
+      }
+
       if (isRefreshing) {
-        return new Promise((resolve, reject) => {
-          pendingQueue.push({
-            resolve: (token: string) => {
-              originalRequest.headers.Authorization = `Bearer ${token}`;
-              resolve(http(originalRequest));
-            },
-            reject,
-          });
+        return new Promise<string>((resolve, reject) => {
+          failedQueue.push({ resolve, reject });
+        }).then((newToken) => {
+          originalRequest.headers.Authorization = `Bearer ${newToken}`;
+          return http(originalRequest);
         });
       }
 
@@ -78,38 +83,25 @@ http.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const refreshToken = tokenStorage.getRefreshToken();
-        if (!refreshToken) throw new Error("MISSING_REFRESH_TOKEN");
-
         const { data } = await axios.post<{
           accessToken: string;
-          refreshToken: string;
-        }>(`${BASE_URL}/auth/refresh`, { refreshToken });
+          refreshToken?: string;
+        }>(`${API_BASE_URL}/auth/refresh`, { refreshToken });
 
         tokenStorage.setTokens(data.accessToken, data.refreshToken);
-        resolveQueue(null, data.accessToken);
-
+        processQueue(null, data.accessToken);
         originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
         return http(originalRequest);
-      } catch (refreshErr) {
-        resolveQueue(refreshErr, null);
-        redirectToLogin(
-          "Phiên đăng nhập 1 ngày đã hết hạn. Vui lòng đăng nhập lại.",
-        );
-        return Promise.reject(refreshErr);
+      } catch (refreshError) {
+        processQueue(refreshError, null);
+        const refreshCode = axios.isAxiosError<{ code?: string }>(refreshError)
+          ? refreshError.response?.data?.code || "REFRESH_EXPIRED"
+          : "REFRESH_EXPIRED";
+        redirectToLoginWithReason(refreshCode);
+        return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;
       }
-    }
-
-    if (
-      !isAuthPath &&
-      status === 401 &&
-      (code === "INVALID_TOKEN" ||
-        code === "NO_TOKEN" ||
-        code === "USER_INACTIVE")
-    ) {
-      redirectToLogin("Phiên làm việc không hợp lệ. Vui lòng đăng nhập lại.");
     }
 
     return Promise.reject(error);

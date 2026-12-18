@@ -1,26 +1,25 @@
-import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 interface ConfirmDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: string;
-  description: ReactNode;
+  description: string;
   confirmLabel?: string;
   cancelLabel?: string;
   variant?: "default" | "destructive";
-  isLoading?: boolean;
-  onConfirm: () => void;
+  isPending?: boolean;
+  onConfirm: () => void | Promise<void>;
 }
 
 export function ConfirmDialog({
@@ -28,40 +27,45 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = "Xác nhận",
-  cancelLabel = "Hủy",
+  confirmLabel,
+  cancelLabel,
   variant = "destructive",
-  isLoading = false,
+  isPending = false,
   onConfirm,
 }: ConfirmDialogProps) {
-  return (
-    <AlertDialog
-      open={open}
-      onOpenChange={(nextOpen) => {
-        if (!isLoading) onOpenChange(nextOpen);
-      }}
-    >
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{title}</AlertDialogTitle>
-          <AlertDialogDescription>{description}</AlertDialogDescription>
-        </AlertDialogHeader>
+  const { t } = useTranslation("common");
 
-        <AlertDialogFooter>
-          <AlertDialogCancel disabled={isLoading}>
-            {cancelLabel}
-          </AlertDialogCancel>
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => !isPending && onOpenChange(next)}
+    >
+      <DialogContent className="sm:max-w-md">
+        <DialogHeader>
+          <DialogTitle>{title}</DialogTitle>
+          <DialogDescription>{description}</DialogDescription>
+        </DialogHeader>
+
+        <DialogFooter className="gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={isPending}
+          >
+            {cancelLabel ?? t("actions.cancel")}
+          </Button>
           <Button
             type="button"
             variant={variant}
-            disabled={isLoading}
             onClick={onConfirm}
+            disabled={isPending}
           >
-            {isLoading && <Loader2 className="size-4 animate-spin" />}
-            <span>{confirmLabel}</span>
+            {isPending && <Loader2 className="mr-1.5 size-4 animate-spin" />}
+            {confirmLabel ?? t("actions.confirm")}
           </Button>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

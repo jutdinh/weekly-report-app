@@ -38,6 +38,11 @@ export function FilterSelect<T extends string = string>({
 }: FilterSelectProps<T>) {
   const selectValue = value || (allLabel ? ALL_VALUE : "");
 
+  const selectedLabel =
+    selectValue === ALL_VALUE
+      ? allLabel
+      : options.find((opt) => opt.value === selectValue)?.label;
+
   function handleValueChange(next: string | null) {
     if (!next || next === ALL_VALUE) {
       onChange(null);
@@ -56,7 +61,9 @@ export function FilterSelect<T extends string = string>({
         {Icon && (
           <Icon className="mr-1.5 size-3.5 shrink-0 text-muted-foreground" />
         )}
-        <SelectValue placeholder={placeholder ?? allLabel} />
+        <SelectValue placeholder={placeholder ?? allLabel}>
+          {selectedLabel}
+        </SelectValue>
       </SelectTrigger>
 
       <SelectContent>

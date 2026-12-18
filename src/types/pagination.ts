@@ -1,12 +1,10 @@
-export type SortOrder = "asc" | "desc";
-
 export interface PaginationMeta {
   page: number;
   limit: number;
   total: number;
   totalPages: number;
-  hasPrevPage: boolean;
   hasNextPage: boolean;
+  hasPrevPage: boolean;
 }
 
 export interface PaginatedResponse<T> {
@@ -14,10 +12,10 @@ export interface PaginatedResponse<T> {
   pagination: PaginationMeta;
 }
 
-export interface PaginationParams {
+export interface PaginationQuery {
   page?: number;
   limit?: number;
-  sortBy?: string;
-  sortOrder?: SortOrder;
   search?: string;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
 }

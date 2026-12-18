@@ -21,25 +21,39 @@
     "retry": "Thử lại",
     "resetFilter": "Xóa bộ lọc",
     "exportReport": "Xuất báo cáo",
-    "logout": "Đăng xuất"
+    "logout": "Đăng xuất",
+    "loggingOut": "Đang đăng xuất...",
+    "viewAll": "Xem tất cả"
   },
   "states": {
     "loading": "Đang tải...",
     "saving": "Đang lưu...",
-    "loadErrorTitle": "Không thể tải dữ liệu"
+    "loadErrorTitle": "Không thể tải dữ liệu",
+    "comingSoonTitle": "Đang phát triển",
+    "comingSoonDesc": "Chức năng này sẽ được bổ sung ở bước tiếp theo."
+  },
+  "dashboard": {
+    "welcome": "Xin chào, {{name}}",
+    "subtitle": "Tổng hợp nhanh tình trạng dự án và thao tác báo cáo tuần.",
+    "activeProjects": "Dự án đang hoạt động",
+    "archivedProjects": "Dự án đã lưu trữ",
+    "recentLogs": "Hoạt động gần đây",
+    "recentProjectsTitle": "Dự án cập nhật gần nhất",
+    "recentProjectsDesc": "Nhấn vào Dự án để quản lý phiên bản và nền tảng.",
+    "quickActionsTitle": "Thao tác nhanh",
+    "manageProjects": "Quản lý dự án",
+    "manageTasks": "Ghi nhận công việc",
+    "openReports": "Tạo & xuất báo cáo Word",
+    "openLogs": "Xem lịch sử thao tác"
   },
   "pagination": {
     "showing": "Hiển thị {{from}}–{{to}} / {{total}} {{itemLabel}}",
     "perPage": "Hiển thị",
+    "pageOf": "Trang {{page}} / {{totalPages}}",
     "firstPage": "Trang đầu",
     "prevPage": "Trang trước",
     "nextPage": "Trang sau",
     "lastPage": "Trang cuối"
-  },
-  "language": {
-    "label": "Ngôn ngữ",
-    "vi": "Tiếng Việt",
-    "en": "English"
   },
   "asyncSelect": {
     "placeholder": "Chọn mục...",
@@ -49,5 +63,10 @@
     "loadMore": "Tải thêm",
     "loadedCount": "Đã tải {{loaded}} / {{total}}",
     "clear": "Bỏ chọn"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
   }
 }

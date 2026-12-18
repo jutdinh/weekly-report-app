@@ -9,9 +9,12 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-const LANGUAGES: { code: SupportedLanguage; short: string; labelKey: "language.vi" | "language.en" }[] = [
-  { code: "vi", short: "VI", labelKey: "language.vi" },
-  { code: "en", short: "EN", labelKey: "language.en" },
+const LANGUAGES: {
+  code: SupportedLanguage;
+  labelKey: "language.vi" | "language.en";
+}[] = [
+  { code: "vi", labelKey: "language.vi" },
+  { code: "en", labelKey: "language.en" },
 ];
 
 export function LanguageSwitcher() {

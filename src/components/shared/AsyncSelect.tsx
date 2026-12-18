@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useInfiniteQuery, type QueryKey } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import {
@@ -10,8 +16,9 @@ import {
   Search,
   X,
 } from "lucide-react";
+import { PAGINATION, QUERY_CONFIG } from "@/constants";
 import { useDebounce } from "@/hooks/useDebounce";
-import type { PaginatedResponse } from "@/types/pagination";
+import type { PaginatedResponse } from "@/types";
 import { getApiErrorMessage } from "@/utils/error";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,19 +38,14 @@ export interface AsyncSelectFetchParams {
 }
 
 export interface AsyncSelectProps<T> {
-  /** Key cache của TanStack Query, VD: ["projects", "async-select", { archived: "false" }] */
   queryKey: QueryKey;
-  /** Hàm gọi API trả về đúng chuẩn PaginatedResponse<T> từ server */
   fetchPage: (params: AsyncSelectFetchParams) => Promise<PaginatedResponse<T>>;
   value?: string | null;
   onChange: (value: string | null, option: T | null) => void;
   getOptionValue: (item: T) => string;
   getOptionLabel: (item: T) => string;
-  /** Tùy biến giao diện từng dòng trong dropdown (VD: hiện thêm Badge version) */
   renderOption?: (item: T, isSelected: boolean) => ReactNode;
-  /** Tùy biến hiển thị giá trị đã chọn trên nút Trigger */
   renderSelected?: (item: T) => ReactNode;
-  /** Truyền object đã populate (khi Edit) để luôn hiện đúng nhãn dù chưa load tới trang chứa item đó */
   selectedOption?: T | null;
   fallbackLabel?: string;
   placeholder?: string;
@@ -74,8 +76,8 @@ export function AsyncSelect<T>({
   placeholder,
   searchPlaceholder,
   emptyText,
-  pageSize = 15,
-  staleTime = 60_000,
+  pageSize = PAGINATION.ASYNC_SELECT_PAGE_SIZE,
+  staleTime = QUERY_CONFIG.STALE_TIME_MEDIUM,
   searchable = true,
   clearable = false,
   disabled = false,
@@ -88,7 +90,7 @@ export function AsyncSelect<T>({
 
   const [open, setOpen] = useState(false);
   const [searchInput, setSearchInput] = useState("");
-  const debouncedSearch = useDebounce(searchInput.trim(), 300);
+  const debouncedSearch = useDebounce(searchInput.trim());
 
   const [cachedSelected, setCachedSelected] = useState<T | null>(
     selectedOption ?? null,
@@ -97,7 +99,6 @@ export function AsyncSelect<T>({
   const listRef = useRef<HTMLDivElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
-  // Đồng bộ selectedOption truyền từ ngoài vào (VD: khi đổi bản ghi đang Edit)
   useEffect(() => {
     if (!value) {
       setCachedSelected(null);
@@ -135,7 +136,6 @@ export function AsyncSelect<T>({
     staleTime,
   });
 
-  // Gộp tất cả các trang đã tải và lọc trùng theo value
   const options = useMemo(() => {
     const flat = data?.pages.flatMap((page) => page.items) ?? [];
     const seen = new Set<string>();
@@ -149,7 +149,6 @@ export function AsyncSelect<T>({
 
   const totalCount = data?.pages[0]?.pagination.total ?? 0;
 
-  // Tự động tải trang tiếp theo khi cuộn tới sentinel cuối danh sách
   useEffect(() => {
     if (!open || !hasNextPage || isFetchingNextPage) return;
 
@@ -332,7 +331,6 @@ export function AsyncSelect<T>({
                   );
                 })}
 
-                {/* Sentinel kích hoạt tự động tải trang tiếp theo */}
                 <div ref={sentinelRef} className="h-1" />
 
                 {isFetchingNextPage && (

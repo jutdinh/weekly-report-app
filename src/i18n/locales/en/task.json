@@ -1,0 +1,129 @@
+{
+  "title": "Weekly Tasks",
+  "description": "Drag cards across Kanban columns, log daily hours in Timesheet, and sync straight to your weekly report.",
+  "itemLabel": "tasks",
+  "views": {
+    "kanban": "Kanban",
+    "timesheet": "Weekly Timesheet",
+    "table": "Table"
+  },
+  "statuses": {
+    "todo": "To Do",
+    "in_progress": "In Progress",
+    "pending": "Pending",
+    "done": "Done"
+  },
+  "kpi": {
+    "totalTasks": "Total Tasks",
+    "periodHours": "Logged Hours",
+    "inProgress": "In Progress",
+    "pending": "Pending",
+    "done": "Completed",
+    "targetHint": "40h/week target"
+  },
+  "datePresets": {
+    "thisWeek": "This week",
+    "lastWeek": "Last week",
+    "allTime": "All time",
+    "from": "From",
+    "to": "To"
+  },
+  "filters": {
+    "searchPlaceholder": "Search task code, title, details...",
+    "allProjects": "All projects",
+    "allStatuses": "All statuses",
+    "sortOrderAsc": "Kanban order",
+    "sortUpdatedDesc": "Recently updated",
+    "sortProgressDesc": "Progress (high → low)",
+    "sortTitleAsc": "Title (A → Z)"
+  },
+  "actions": {
+    "create": "New Task",
+    "quickAdd": "Quick add",
+    "logHours": "Log hours",
+    "duplicate": "Duplicate",
+    "delete": "Delete task",
+    "addLogRow": "Add work day",
+    "clearHours": "Clear this day"
+  },
+  "table": {
+    "project": "Project",
+    "task": "Task",
+    "status": "Status",
+    "hours": "Hours",
+    "progress": "Progress",
+    "actions": "Actions"
+  },
+  "timesheet": {
+    "taskColumn": "Task / Project",
+    "totalColumn": "Week Total",
+    "dailyTotal": "Daily Total",
+    "clickToEdit": "Click to log hours",
+    "hoursLabel": "Hours worked",
+    "noteLabel": "Note (optional)",
+    "notePlaceholder": "e.g. Fixed sync bug..."
+  },
+  "drawer": {
+    "createTitle": "Create new task",
+    "editTitle": "Task details",
+    "subtitle": "This data flows into your Weekly Tasks and Pending tables when exporting Word.",
+    "projectLabel": "Project",
+    "projectPlaceholder": "Select a project...",
+    "codeLabel": "Task Code",
+    "codePlaceholder": "e.g. YCKT.DPS26-000082 or N/A",
+    "statusLabel": "Status",
+    "titleLabel": "Task title",
+    "titlePlaceholder": "Enter a concise task title...",
+    "detailsLabel": "Details",
+    "detailsPlaceholder": "Describe completed items or bullet points...",
+    "docLinkLabel": "Document link",
+    "docLinkPlaceholder": "e.g. \\\\192.168.11.253\\mlg-office\\... or URL",
+    "fileNameLabel": "Attachment file name",
+    "fileNamePlaceholder": "e.g. WriteLog_Optimization_v10",
+    "startDateLabel": "Start date",
+    "endDateLabel": "End date",
+    "progressLabel": "Progress (%)",
+    "supportIssueLabel": "Support / Blockers (optional)",
+    "supportIssuePlaceholder": "Leave blank if no issues...",
+    "pendingToggle": "Include in Pending from Previous Weeks",
+    "pendingStatusLabel": "Current status",
+    "pendingStatusPlaceholder": "e.g. 70% done, waiting for BA sign-off...",
+    "nextStepLabel": "Next step",
+    "nextStepPlaceholder": "e.g. Finalize flow with BA",
+    "requiredEndDateLabel": "Required due date",
+    "workLogsTitle": "Work Logs",
+    "workLogsEmpty": "No work logs recorded yet.",
+    "logDate": "Date",
+    "logHours": "Hours",
+    "logNote": "Note"
+  },
+  "confirmDelete": {
+    "title": "Delete this task?",
+    "description": "Are you sure you want to delete [{{code}}] {{title}}? All associated work logs will also be removed."
+  },
+  "empty": {
+    "title": "No tasks yet",
+    "filtered": "No tasks match the current filters.",
+    "default": "Create your first task to track weekly progress and daily hours.",
+    "columnEmpty": "Drop a card here or click Quick add"
+  },
+  "toast": {
+    "created": "Created task [{{code}}] {{title}}",
+    "updated": "Updated task [{{code}}] {{title}}",
+    "deleted": "Deleted task [{{code}}] {{title}}",
+    "duplicated": "Duplicated task {{title}}",
+    "moved": "Moved to \"{{status}}\"",
+    "logSaved": "Saved {{hours}}h on {{date}}",
+    "logDeleted": "Removed log on {{date}}"
+  },
+  "validation": {
+    "projectRequired": "Please select a project",
+    "titleMin": "Task title must be at least 2 characters",
+    "titleMax": "Task title must be at most 200 characters",
+    "codeMax": "Task code must be at most 60 characters",
+    "progressRange": "Progress must be between 0 and 100%",
+    "dateOrderInvalid": "End date must be on or after start date",
+    "logDateRequired": "Please pick a date",
+    "logHoursRange": "Hours must be greater than 0 and at most 24"
+  }
+}

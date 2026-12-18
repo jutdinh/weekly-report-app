@@ -1,186 +1,149 @@
-import { useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { AlertCircle, ArrowLeft, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { useAuth } from "@/context/AuthContext";
+import { ROUTES } from "@/constants";
+import { useResetPasswordMutation } from "@/hooks/useAuthQueries";
 import {
   resetPasswordSchema,
   type ResetPasswordFormValues,
 } from "@/schemas/authSchema";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { getApiErrorMessage } from "@/utils/error";
+import { FormFieldError } from "@/components/shared/FormFieldError";
+import { FormFieldLabel } from "@/components/shared/FormFieldLabel";
+import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "@/components/ui/field";
+import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 export function ResetPasswordPage() {
-  const { resetPassword } = useAuth();
+  const { t } = useTranslation("auth");
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const token = searchParams.get("token") ?? "";
-
-  const [serverError, setServerError] = useState("");
-  const [successMessage, setSuccessMessage] = useState("");
+  const token = searchParams.get("token")?.trim() || "";
+  const resetMutation = useResetPasswordMutation();
 
   const form = useForm<ResetPasswordFormValues>({
     resolver: zodResolver(resetPasswordSchema),
-    defaultValues: { newPassword: "", confirmPassword: "" },
+    defaultValues: {
+      newPassword: "",
+      confirmPassword: "",
+    },
   });
 
   async function onSubmit(values: ResetPasswordFormValues) {
-    if (!token) {
-      setServerError("Liên kết đặt lại mật khẩu không hợp lệ.");
-      return;
-    }
-
-    setServerError("");
-    setSuccessMessage("");
     try {
-      const res = await resetPassword(token, values.newPassword);
-      setSuccessMessage(res.message);
+      const res = await resetMutation.mutateAsync({
+        token,
+        newPassword: values.newPassword,
+      });
       toast.success(res.message);
-      form.reset();
-      setTimeout(() => navigate("/login", { replace: true }), 1500);
-    } catch (err: unknown) {
-      const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data
-          ?.message || "Không thể đặt lại mật khẩu";
-      setServerError(msg);
+      navigate(ROUTES.LOGIN, { replace: true });
+    } catch (err) {
+      toast.error(getApiErrorMessage(err));
     }
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-      <Card className="w-full max-w-md border-slate-200 shadow-sm">
-        <CardHeader className="space-y-1 pb-3">
-          <CardTitle className="text-xl font-bold text-slate-900">
-            Đặt lại mật khẩu
-          </CardTitle>
-          <CardDescription className="text-xs text-slate-500">
-            Mật khẩu mới tối thiểu 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự
-            đặc biệt.
-          </CardDescription>
+    <div className="relative flex min-h-screen items-center justify-center bg-muted/30 p-4">
+      <div className="absolute right-4 top-4">
+        <LanguageSwitcher />
+      </div>
+
+      <Card className="w-full max-w-sm">
+        <CardHeader>
+          <CardTitle className="text-xl">{t("resetTitle")}</CardTitle>
+          <CardDescription>{t("resetSubtitle")}</CardDescription>
         </CardHeader>
 
-        <CardContent className="space-y-4">
-          {!token && (
-            <Alert variant="destructive">
-              <AlertCircle className="size-4" />
-              <AlertDescription className="text-xs">
-                Thiếu mã xác thực. Vui lòng mở lại liên kết từ email của bạn.
-              </AlertDescription>
-            </Alert>
-          )}
-
-          {successMessage && (
-            <Alert>
-              <CheckCircle2 className="size-4" />
-              <AlertDescription className="text-xs">
-                {successMessage}
-              </AlertDescription>
-            </Alert>
-          )}
-
-          {serverError && (
-            <Alert variant="destructive">
-              <AlertCircle className="size-4" />
-              <AlertDescription className="text-xs">
-                {serverError}
-              </AlertDescription>
-            </Alert>
-          )}
-
-          <form
-            id="reset-password-form"
-            onSubmit={form.handleSubmit(onSubmit)}
-            noValidate
-          >
-            <FieldGroup className="gap-3">
-              <Controller
-                name="newPassword"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="reset-new-password">
-                      Mật khẩu mới
-                    </FieldLabel>
-                    <Input
-                      {...field}
-                      id="reset-new-password"
-                      type="password"
-                      autoComplete="new-password"
-                      disabled={!token}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-
-              <Controller
-                name="confirmPassword"
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Field data-invalid={fieldState.invalid}>
-                    <FieldLabel htmlFor="reset-confirm-password">
-                      Nhập lại mật khẩu mới
-                    </FieldLabel>
-                    <Input
-                      {...field}
-                      id="reset-confirm-password"
-                      type="password"
-                      autoComplete="new-password"
-                      disabled={!token}
-                      aria-invalid={fieldState.invalid}
-                    />
-                    {fieldState.invalid && (
-                      <FieldError errors={[fieldState.error]} />
-                    )}
-                  </Field>
-                )}
-              />
-
+        <CardContent>
+          {!token ? (
+            <div className="space-y-4">
+              <div className="flex items-start gap-2.5 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+                <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                <span>{t("missingResetToken")}</span>
+              </div>
               <Button
-                type="submit"
-                form="reset-password-form"
-                disabled={!token || form.formState.isSubmitting}
+                variant="outline"
                 className="w-full"
+                render={<Link to={ROUTES.LOGIN} />}
               >
-                {form.formState.isSubmitting
-                  ? "Đang cập nhật..."
-                  : "Cập nhật mật khẩu"}
+                <ArrowLeft className="mr-1.5 size-4" />
+                {t("backToLogin")}
               </Button>
-            </FieldGroup>
-          </form>
-        </CardContent>
+            </div>
+          ) : (
+            <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+              <FieldGroup className="space-y-4">
+                <Controller
+                  name="newPassword"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FormFieldLabel htmlFor="reset-password" required>
+                        {t("newPasswordLabel")}
+                      </FormFieldLabel>
+                      <Input
+                        {...field}
+                        id="reset-password"
+                        type="password"
+                        autoComplete="new-password"
+                        placeholder={t("newPasswordPlaceholder")}
+                        aria-invalid={fieldState.invalid}
+                      />
+                      {fieldState.invalid && (
+                        <FormFieldError error={fieldState.error} />
+                      )}
+                    </Field>
+                  )}
+                />
 
-        <CardFooter className="justify-center">
-          <Button
-            variant="ghost"
-            size="sm"
-            nativeButton={false}
-            render={<Link to="/login" />}
-          >
-            <ArrowLeft className="size-4" />
-            <span>Quay lại đăng nhập</span>
-          </Button>
-        </CardFooter>
+                <Controller
+                  name="confirmPassword"
+                  control={form.control}
+                  render={({ field, fieldState }) => (
+                    <Field data-invalid={fieldState.invalid}>
+                      <FormFieldLabel htmlFor="reset-confirm" required>
+                        {t("confirmPasswordLabel")}
+                      </FormFieldLabel>
+                      <Input
+                        {...field}
+                        id="reset-confirm"
+                        type="password"
+                        autoComplete="new-password"
+                        placeholder={t("confirmPasswordPlaceholder")}
+                        aria-invalid={fieldState.invalid}
+                      />
+                      {fieldState.invalid && (
+                        <FormFieldError error={fieldState.error} />
+                      )}
+                    </Field>
+                  )}
+                />
+
+                <Button
+                  type="submit"
+                  className="w-full"
+                  disabled={resetMutation.isPending}
+                >
+                  {resetMutation.isPending && (
+                    <Loader2 className="mr-1.5 size-4 animate-spin" />
+                  )}
+                  {resetMutation.isPending ? t("resetting") : t("submitReset")}
+                </Button>
+              </FieldGroup>
+            </form>
+          )}
+        </CardContent>
       </Card>
     </div>
   );

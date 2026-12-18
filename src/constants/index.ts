@@ -6,3 +6,4 @@ export * from "./regex";
 export * from "./project";
 export * from "./report";
 export * from "./activityLog";
+export * from "./task";

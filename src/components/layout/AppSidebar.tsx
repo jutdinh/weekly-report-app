@@ -1,25 +1,20 @@
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import {
   CalendarCheck2,
   ChevronsUpDown,
   FileSpreadsheet,
   FolderKanban,
+  History,
   LayoutDashboard,
+  Loader2,
   LogOut,
   Settings,
   User2,
 } from "lucide-react";
-import { useAuth } from "@/context/AuthContext";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
+import { ROUTES } from "@/constants";
+import { useAuth } from "@/contexts/AuthContext";
 import {
   Sidebar,
   SidebarContent,
@@ -33,21 +28,27 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
-import { useTranslation } from "react-i18next";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu";
+import { Avatar, AvatarFallback } from "../ui/avatar";
 
 const mainNavItems = [
-  { title: "nav.dashboard", url: "/", icon: LayoutDashboard },
-  { title: "nav.projects", url: "/projects", icon: FolderKanban },
-  { title: "nav.tasks", url: "/tasks", icon: CalendarCheck2 },
-  { title: "nav.reports", url: "/reports", icon: FileSpreadsheet },
+  { title: "nav.dashboard", url: ROUTES.HOME, icon: LayoutDashboard },
+  { title: "nav.projects", url: ROUTES.PROJECTS, icon: FolderKanban },
+  { title: "nav.tasks", url: ROUTES.TASKS, icon: CalendarCheck2 },
+  { title: "nav.reports", url: ROUTES.REPORTS, icon: FileSpreadsheet },
 ] as const;
 
-const configNavItems = [
-  {
-    title: "nav.settings",
-    url: "/settings",
-    icon: Settings,
-  },
+const systemNavItems = [
+  { title: "nav.logs", url: ROUTES.LOGS, icon: History },
+  { title: "nav.settings", url: ROUTES.SETTINGS, icon: Settings },
 ] as const;
 
 function getInitials(name?: string, username?: string) {
@@ -60,41 +61,48 @@ function getInitials(name?: string, username?: string) {
 }
 
 export function AppSidebar() {
-  const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
-  const { t } = useTranslation("common");
+  const { t } = useTranslation(["common", "auth"]);
+  const { pathname } = useLocation();
+  const { user, logout, isLoggingOut } = useAuth();
 
-  const displayName = user?.name || user?.username || "Người dùng";
-  const subText = user?.defaultGroup || user?.username || "";
+  function isPathActive(url: string) {
+    if (url === ROUTES.HOME) return pathname === ROUTES.HOME;
+    return pathname === url || pathname.startsWith(`${url}/`);
+  }
 
   async function handleLogout() {
     await logout();
-    navigate("/login", { replace: true });
+    toast.success(t("auth:logoutSuccess"));
   }
+
+  const displayName = user?.name || user?.username || "";
+  const subText = user?.defaultGroup || user?.username || "";
+
+  const initials =
+    displayName
+      .split(" ")
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase())
+      .join("") || "WR";
 
   return (
     <Sidebar collapsible="icon">
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              size="lg"
-              render={<Link to="/" />}
-              tooltip="Weekly Report"
-            >
-              <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-sm">
-                WR
-              </div>
-              <div className="grid flex-1 text-left text-sm leading-tight">
-                <span className="truncate font-semibold">Weekly Report</span>
-                <span className="truncate text-xs text-muted-foreground">
-                  Quản lý công việc
-                </span>
-              </div>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
+      <SidebarHeader className="border-b px-3 py-3">
+        <Link to={ROUTES.HOME} className="flex items-center gap-2.5">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground">
+            WR
+          </div>
+          <div className="min-w-0 group-data-[collapsible=icon]:hidden">
+            <p className="truncate text-sm font-semibold leading-tight">
+              {t("appName")}
+            </p>
+            <p className="truncate text-xs text-muted-foreground">
+              {t("appSubtitle")}
+            </p>
+          </div>
+        </Link>
       </SidebarHeader>
 
       <SidebarContent>
@@ -102,25 +110,18 @@ export function AppSidebar() {
           <SidebarGroupLabel>{t("nav.business")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {mainNavItems.map((item) => {
-                const isActive =
-                  item.url === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.url);
-
-                return (
-                  <SidebarMenuItem key={item.url}>
-                    <SidebarMenuButton
-                      isActive={isActive}
-                      tooltip={item.title}
-                      render={<Link to={item.url} />}
-                    >
-                      <item.icon />
-                      <span>{t(item.title)}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
+              {mainNavItems.map((item) => (
+                <SidebarMenuItem key={item.url}>
+                  <SidebarMenuButton
+                    isActive={isPathActive(item.url)}
+                    tooltip={t(item.title)}
+                    render={<Link to={item.url} />}
+                  >
+                    <item.icon />
+                    <span>{t(item.title)}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
@@ -129,22 +130,18 @@ export function AppSidebar() {
           <SidebarGroupLabel>{t("nav.system")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {configNavItems.map((item) => {
-                const isActive = pathname.startsWith(item.url);
-
-                return (
-                  <SidebarMenuItem key={item.url}>
-                    <SidebarMenuButton
-                      isActive={isActive}
-                      tooltip={item.title}
-                      render={<Link to={item.url} />}
-                    >
-                      <item.icon className="size-5! shrink-0" />
-                      <span>{t(item.title)}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                );
-              })}
+              {systemNavItems.map((item) => (
+                <SidebarMenuItem key={item.url}>
+                  <SidebarMenuButton
+                    isActive={isPathActive(item.url)}
+                    tooltip={t(item.title)}
+                    render={<Link to={item.url} />}
+                  >
+                    <item.icon />
+                    <span>{t(item.title)}</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
