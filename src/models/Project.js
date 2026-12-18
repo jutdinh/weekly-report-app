@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const PLATFORMS = ["SaaS", "Desktop app", "Mobile", "R-Link", "Other"];
+const PLATFORMS = ["SaaS", "Desktop", "Mobile", "R-Link", "Other"];
 
 const ProjectSchema = new mongoose.Schema(
   {

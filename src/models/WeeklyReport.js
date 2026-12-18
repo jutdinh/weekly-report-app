@@ -15,6 +15,36 @@ function createDefaultProcessManagement() {
   return DEFAULT_PROCESS_ITEMS.map((item) => ({ ...item }));
 }
 
+const ReportWorkLogSnapshotSubSchema = new mongoose.Schema(
+  {
+    date: { type: String, required: true, trim: true },
+    hours: { type: Number, required: true, default: 0 },
+    note: { type: String, default: "", trim: true },
+  },
+  { _id: false },
+);
+
+const ReportTaskSnapshotSubSchema = new mongoose.Schema(
+  {
+    taskId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Task",
+      default: null,
+    },
+    code: { type: String, default: "N/A", trim: true },
+    title: { type: String, required: true, trim: true },
+    details: { type: String, default: "", trim: true },
+    startDate: { type: String, default: "", trim: true },
+    endDate: { type: String, default: "", trim: true },
+    logs: { type: [ReportWorkLogSnapshotSubSchema], default: [] },
+    totalHours: { type: Number, default: 0 },
+    durationText: { type: String, default: "", trim: true },
+    progress: { type: Number, default: 0 },
+    supportIssue: { type: String, default: "", trim: true },
+  },
+  { _id: false },
+);
+
 const PendingTaskSubSchema = new mongoose.Schema(
   {
     taskId: {
@@ -44,20 +74,30 @@ const ReportSectionSubSchema = new mongoose.Schema(
     projectId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Project",
-      required: true,
+      default: null,
     },
+
     projectName: { type: String, required: true, trim: true },
     platforms: { type: [{ type: String, enum: PLATFORMS }], default: [] },
     platformOtherText: { type: String, default: "", trim: true },
     version: { type: String, default: "1.0.0.0", trim: true },
 
-    taskIds: [{ type: mongoose.Schema.Types.ObjectId, ref: "Task" }],
+    tasks: { type: [ReportTaskSnapshotSubSchema], default: [] },
     pendingTasks: { type: [PendingTaskSubSchema], default: [] },
     nextActions: { type: [String], default: [] },
     processManagement: {
       type: [ProcessItemSubSchema],
       default: createDefaultProcessManagement,
     },
+  },
+  { _id: false },
+);
+
+const ExportLogSubSchema = new mongoose.Schema(
+  {
+    exportedAt: { type: Date, default: Date.now },
+    fileName: { type: String, default: "", trim: true },
+    format: { type: String, enum: ["docx"], default: "docx" },
   },
   { _id: false },
 );
@@ -83,11 +123,22 @@ const WeeklyReportSchema = new mongoose.Schema(
     signatureName: { type: String, default: "", trim: true },
 
     sections: { type: [ReportSectionSubSchema], default: [] },
+
+    status: {
+      type: String,
+      enum: ["draft", "exported"],
+      default: "draft",
+    },
+    exportLogs: {
+      type: [ExportLogSubSchema],
+      default: [],
+    },
   },
   { timestamps: true },
 );
 
 WeeklyReportSchema.index({ userId: 1, fromDate: -1, toDate: -1 });
+WeeklyReportSchema.index({ userId: 1, createdAt: -1 });
 
 const WeeklyReport = mongoose.model("WeeklyReport", WeeklyReportSchema);
 WeeklyReport.DEFAULT_PROCESS_ITEMS = DEFAULT_PROCESS_ITEMS;
